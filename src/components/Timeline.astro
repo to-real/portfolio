@@ -1,0 +1,43 @@
+---
+interface TimelineItem {
+  title: string;
+  company?: string;
+  date: string;
+  description?: string;
+}
+
+interface Props {
+  items: TimelineItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="relative">
+  <!-- Timeline Line -->
+  <div class="absolute left-0 md:left-4 top-0 bottom-0 w-px bg-[var(--border)]"></div>
+
+  <!-- Timeline Items -->
+  <div class="space-y-8">
+    {items.map((item, index) => (
+      <div class="relative pl-8 md:pl-12">
+        <!-- Dot -->
+        <div class="absolute left-0 md:left-4 top-2 w-2 h-2 bg-[var(--accent)] rounded-full -translate-x-1/2"></div>
+
+        <!-- Content -->
+        <div class="bg-[var(--bg-secondary)] border border-[var(--border)] rounded-lg p-4 md:p-6">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-2">
+            <h3 class="font-serif font-semibold">{item.title}</h3>
+            <span class="mono text-xs text-[var(--text-secondary)]">{item.date}</span>
+          </div>
+          {item.company && (
+            <p class="text-[var(--accent)] text-sm mb-2">{item.company}</p>
+          )}
+          {item.description && (
+            <p class="text-[var(--text-secondary)] text-sm">{item.description}</p>
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import Tag from '../../components/Tag.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id.replace(/\.md$/, '') },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+
+const formattedDate = project.data.date.toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+});
+---
+
+<BaseLayout title={`${project.data.title} | AI PM Portfolio`} description={project.data.summary}>
+  <Navbar />
+
+  <main class="pt-24 pb-16">
+    <article class="max-w-4xl mx-auto px-4 md:px-8">
+      <!-- Header -->
+      <header class="mb-12">
+        <!-- Status & Date -->
+        <div class="flex items-center gap-4 mb-4">
+          {project.data.status && (
+            <span class="mono text-xs text-[var(--accent)] bg-[var(--accent-soft)] px-2 py-1 rounded">
+              {project.data.status}
+            </span>
+          )}
+          <span class="mono text-sm text-[var(--text-secondary)]">{formattedDate}</span>
+        </div>
+
+        <!-- Title -->
+        <h1 class="font-serif text-4xl md:text-5xl font-semibold mb-6">
+          {project.data.title}
+        </h1>
+
+        <!-- Meta -->
+        <div class="flex flex-wrap gap-4 text-sm text-[var(--text-secondary)] mb-6">
+          {project.data.role && (
+            <div>
+              <span class="mono text-xs block mb-1">角色</span>
+              <span>{project.data.role}</span>
+            </div>
+          )}
+          {project.data.duration && (
+            <div>
+              <span class="mono text-xs block mb-1">周期</span>
+              <span>{project.data.duration}</span>
+            </div>
+          )}
+        </div>
+
+        <!-- Tags -->
+        {project.data.tags.length > 0 && (
+          <div class="flex flex-wrap gap-2">
+            {project.data.tags.map((tag) => (
+              <Tag label={tag} />
+            ))}
+          </div>
+        )}
+      </header>
+
+      <!-- Thumbnail -->
+      {project.data.thumbnail && (
+        <div class="aspect-video bg-[var(--bg-secondary)] rounded-xl overflow-hidden mb-12">
+          <img
+            src={project.data.thumbnail}
+            alt={project.data.title}
+            class="w-full h-full object-cover"
+          />
+        </div>
+      )}
+
+      <!-- Content -->
+      <div class="prose prose-lg max-w-none dark:prose-invert">
+        <Content />
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .prose :is(h1, h2, h3, h4) {
+    font-family: 'Newsreader', Georgia, serif;
+  }
+
+  .prose code {
+    font-family: 'JetBrains Mono', monospace;
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title="博客 | AI PM Portfolio" description="AI 产品经理博客 - 产品思考、行业观察、职业成长">
+  <Navbar />
+
+  <main class="pt-24 pb-16">
+    <div class="max-w-4xl mx-auto px-4 md:px-8">
+      <!-- Header -->
+      <header class="mb-12">
+        <h1 class="font-serif text-4xl md:text-5xl font-semibold mb-4">博客</h1>
+        <p class="text-[var(--text-secondary)] text-lg max-w-2xl">
+          分享 AI 产品设计思考、行业观察和职业成长心得。
+        </p>
+      </header>
+
+      <!-- Posts List -->
+      {posts.length > 0 ? (
+        <div class="divide-y divide-[var(--border)]">
+          {posts.map((post) => (
+            <BlogCard
+              title={post.data.title}
+              date={post.data.date}
+              tags={post.data.tags}
+              readingTime={post.data.readingTime}
+              description={post.data.description}
+              slug={post.id.replace(/\.md$/, '')}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="text-center py-24">
+          <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-[var(--bg-secondary)] flex items-center justify-center">
+            <svg class="w-8 h-8 text-[var(--text-secondary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+          </div>
+          <h2 class="font-serif text-2xl font-semibold mb-2">文章即将发布</h2>
+          <p class="text-[var(--text-secondary)] mono text-sm">
+            内容正在撰写中，敬请期待...
+          </p>
+        </div>
+      )}
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

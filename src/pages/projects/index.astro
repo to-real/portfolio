@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title="项目 | AI PM Portfolio" description="AI 产品经理项目作品集">
+  <Navbar />
+
+  <main class="pt-24 pb-16">
+    <div class="max-w-6xl mx-auto px-4 md:px-8">
+      <!-- Header -->
+      <header class="mb-12">
+        <h1 class="font-serif text-4xl md:text-5xl font-semibold mb-4">项目</h1>
+        <p class="text-[var(--text-secondary)] text-lg max-w-2xl">
+          这里展示了我参与的 AI 产品项目，涵盖产品设计、用户研究、策略规划等方面。
+        </p>
+      </header>
+
+      <!-- Projects Grid -->
+      {projects.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {projects.map((project) => (
+            <ProjectCard
+              title={project.data.title}
+              summary={project.data.summary}
+              tags={project.data.tags}
+              thumbnail={project.data.thumbnail}
+              status={project.data.status}
+              slug={project.id.replace(/\.md$/, '')}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="text-center py-24">
+          <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-[var(--bg-secondary)] flex items-center justify-center">
+            <svg class="w-8 h-8 text-[var(--text-secondary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+          </div>
+          <h2 class="font-serif text-2xl font-semibold mb-2">项目即将上线</h2>
+          <p class="text-[var(--text-secondary)] mono text-sm">
+            内容正在整理中，敬请期待...
+          </p>
+        </div>
+      )}
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
