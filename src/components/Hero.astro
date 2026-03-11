@@ -1,75 +1,348 @@
 ---
+import Terminal from './Terminal.astro';
+
 interface Props {
   title?: string;
   subtitle?: string;
-  description?: string;
 }
 
 const {
-  title = 'AI Product Manager',
-  subtitle = '打造有影响力的 AI 产品',
-  description = '专注于 AI 产品设计与用户体验，用产品思维连接技术与用户需求。'
+  title = 'AI Product',
+  subtitle = 'Manager'
 } = Astro.props;
 ---
 
-<section class="relative min-h-[80vh] flex items-center justify-center overflow-hidden pt-16">
-  <!-- Gradient Glow Background -->
-  <div class="absolute inset-0 overflow-hidden">
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-gradient-radial from-[var(--accent)]/10 via-transparent to-transparent blur-3xl animate-pulse-slow"></div>
-  </div>
+<section class="hero-section">
+  <!-- Main content -->
+  <div class="hero-content">
+    <div class="hero-grid">
+      <!-- Left: Typography -->
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span class="badge-text">Available for hire</span>
+        </div>
 
-  <!-- Content -->
-  <div class="relative z-10 max-w-4xl mx-auto px-4 md:px-8 text-center">
-    <!-- Title -->
-    <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl font-semibold mb-6 leading-tight">
-      {title}
-    </h1>
+        <h1 class="hero-title">
+          <span class="title-line title-line-1">{title}</span>
+          <span class="title-line title-line-2">
+            <span class="title-accent">{subtitle}</span>
+            <span class="title-cursor">_</span>
+          </span>
+        </h1>
 
-    <!-- Subtitle with accent -->
-    <p class="accent text-lg md:text-xl text-[var(--accent)] mb-4 tracking-wide">
-      {subtitle}
-    </p>
+        <p class="hero-tagline">
+          用产品思维，连接技术与用户。<br/>
+          <span class="tagline-hint">→ Try the interactive terminal</span>
+        </p>
 
-    <!-- Description -->
-    <p class="text-[var(--text-secondary)] text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-      {description}
-    </p>
+        <div class="hero-actions">
+          <a href="/projects" class="btn btn-primary">
+            <span>View Projects</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="/about" class="btn btn-secondary">About Me</a>
+        </div>
 
-    <!-- CTA Buttons -->
-    <div class="flex flex-col sm:flex-row gap-4 justify-center">
-      <a
-        href="/projects"
-        class="inline-flex items-center justify-center px-8 py-3 bg-[var(--accent)] text-white font-medium rounded-lg hover:opacity-90 transition-opacity"
-      >
-        查看项目
-      </a>
-      <a
-        href="/about"
-        class="inline-flex items-center justify-center px-8 py-3 border border-[var(--border)] text-[var(--text)] font-medium rounded-lg hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
-      >
-        了解更多
-      </a>
+        <!-- Stats -->
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-value">5+</span>
+            <span class="stat-label">Years</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-value">10+</span>
+            <span class="stat-label">Products</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-value">3</span>
+            <span class="stat-label">AI Ships</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Terminal -->
+      <div class="hero-terminal">
+        <Terminal />
+      </div>
     </div>
   </div>
+
 </section>
 
 <style>
-  @keyframes pulse-slow {
-    0%, 100% {
-      opacity: 0.5;
-      transform: translate(-50%, -50%) scale(1);
-    }
-    50% {
-      opacity: 0.8;
-      transform: translate(-50%, -50%) scale(1.1);
+  .hero-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 10rem 1.5rem 5rem;
+    min-height: auto;
+    clear: both;
+    overflow: hidden;
+  }
+
+  /* Main content */
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
     }
   }
 
-  .animate-pulse-slow {
-    animation: pulse-slow 6s ease-in-out infinite;
+  /* Hero text section */
+  .hero-text {
+    text-align: center;
+    position: relative;
+    z-index: 2;
   }
 
-  .bg-gradient-radial {
-    background: radial-gradient(ellipse at center, var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to));
+  @media (min-width: 1024px) {
+    .hero-text {
+      text-align: left;
+    }
   }
+
+  /* Badge */
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    margin-bottom: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .badge-dot {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .badge-text {
+    color: var(--text-secondary);
+  }
+
+  /* Title */
+  .hero-title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 2rem;
+  }
+
+  .title-line {
+    display: block;
+    font-size: clamp(3rem, 10vw, 6rem);
+  }
+
+  .title-line-1 {
+    color: var(--text);
+    animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 0.1s;
+    opacity: 0;
+    transform: translateY(100%);
+  }
+
+  .title-line-2 {
+    animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 0.25s;
+    opacity: 0;
+    transform: translateY(100%);
+  }
+
+  .title-accent {
+    color: var(--accent);
+  }
+
+  .title-cursor {
+    display: inline-block;
+    color: var(--accent);
+    animation: blink 1s step-end infinite;
+    margin-left: 0.1em;
+  }
+
+  @keyframes slideUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* Tagline */
+  .hero-tagline {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    max-width: 400px;
+    margin: 0 auto 2rem;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-tagline {
+      margin: 0 0 2rem;
+    }
+  }
+
+  .tagline-hint {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Actions */
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 3rem;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-actions {
+      justify-content: flex-start;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 9999px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px -10px rgba(255, 107, 53, 0.4);
+  }
+
+  .btn-arrow {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 0.3s ease;
+  }
+
+  .btn-primary:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Stats */
+  .hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    justify-content: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (min-width: 1024px) {
+    .hero-stats {
+      justify-content: flex-start;
+    }
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-value {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 2rem;
+    background: var(--border);
+  }
+
+  /* Terminal */
+  .hero-terminal {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+    z-index: 2;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-terminal {
+      max-width: none;
+    }
+  }
+
 </style>

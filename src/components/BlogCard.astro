@@ -12,48 +12,43 @@ const { title, date, tags = [], readingTime, description, slug } = Astro.props;
 
 const formattedDate = date.toLocaleDateString('zh-CN', {
   year: 'numeric',
-  month: 'long',
+  month: 'short',
   day: 'numeric'
 });
 ---
 
 <a
   href={`/blog/${slug}`}
-  class="group block py-6 border-b border-[var(--border)] hover:border-[var(--accent)] transition-colors"
+  class="group block py-8 hover:bg-[var(--bg-secondary)] -mx-4 px-4 transition-colors"
 >
-  <div class="flex flex-col md:flex-row md:items-start gap-4">
-    <!-- Date -->
-    <div class="mono text-sm text-[var(--text-secondary)] md:w-32 shrink-0">
-      {formattedDate}
-    </div>
+  <div class="flex flex-col gap-3">
+    <!-- Title -->
+    <h3 class="font-serif text-xl md:text-2xl font-semibold group-hover:text-[var(--accent)] transition-colors leading-snug">
+      {title}
+    </h3>
 
-    <!-- Content -->
-    <div class="flex-1">
-      <!-- Title -->
-      <h3 class="font-serif text-xl font-semibold mb-2 group-hover:text-[var(--accent)] transition-colors">
-        {title}
-      </h3>
+    <!-- Description -->
+    {description && (
+      <p class="text-[var(--text-secondary)] line-clamp-2 leading-relaxed">
+        {description}
+      </p>
+    )}
 
-      <!-- Description -->
-      {description && (
-        <p class="text-[var(--text-secondary)] mb-3 line-clamp-2">
-          {description}
-        </p>
+    <!-- Meta -->
+    <div class="flex items-center gap-4 text-sm text-[var(--text-secondary)]">
+      <span class="mono">{formattedDate}</span>
+      {readingTime && (
+        <>
+          <span class="w-1 h-1 rounded-full bg-[var(--border)]"></span>
+          <span class="mono">{readingTime}</span>
+        </>
       )}
-
-      <!-- Meta: Tags & Reading Time -->
-      <div class="flex flex-wrap items-center gap-3">
-        {tags.map((tag) => (
-          <span class="mono text-xs text-[var(--text-secondary)] bg-[var(--bg-secondary)] px-2 py-1 rounded border border-[var(--border)]">
-            {tag}
-          </span>
-        ))}
-        {readingTime && (
-          <span class="mono text-xs text-[var(--text-secondary)]">
-            {readingTime}
-          </span>
-        )}
-      </div>
+      {tags.length > 0 && (
+        <>
+          <span class="w-1 h-1 rounded-full bg-[var(--border)]"></span>
+          <span class="mono">{tags[0]}</span>
+        </>
+      )}
     </div>
   </div>
 </a>

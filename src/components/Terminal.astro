@@ -1,0 +1,407 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div class={`terminal ${className}`} id="terminal">
+  <!-- Terminal Header -->
+  <div class="terminal-header">
+    <div class="terminal-buttons">
+      <span class="terminal-btn terminal-btn-close"></span>
+      <span class="terminal-btn terminal-btn-minimize"></span>
+      <span class="terminal-btn terminal-btn-maximize"></span>
+    </div>
+    <span class="terminal-title">zsh ~ pm</span>
+    <div class="terminal-spacer"></div>
+  </div>
+
+  <!-- Terminal Body -->
+  <div class="terminal-body" id="terminal-body">
+    <!-- Welcome message -->
+    <div class="terminal-line terminal-output">
+      <span class="terminal-prompt">$</span>
+      <span class="terminal-cmd">welcome</span>
+    </div>
+    <div class="terminal-output">
+      <span class="terminal-text">
+        Welcome to my interactive portfolio terminal.<br/>
+        Type <span class="terminal-highlight">help</span> to see available commands.
+      </span>
+    </div>
+
+    <!-- History container -->
+    <div id="terminal-history"></div>
+
+    <!-- Input line -->
+    <div class="terminal-line terminal-input-line">
+      <span class="terminal-prompt">$</span>
+      <input
+        type="text"
+        id="terminal-input"
+        class="terminal-input"
+        placeholder="Type a command..."
+        autocomplete="off"
+        spellcheck="false"
+        autofocus
+      />
+      <span class="terminal-cursor"></span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .terminal {
+    background: rgba(10, 10, 10, 0.95);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-size: 14px;
+    width: 100%;
+    max-width: 640px;
+    box-shadow:
+      0 25px 50px -12px rgba(0, 0, 0, 0.5),
+      0 0 0 1px rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+  }
+
+  .terminal-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background: rgba(30, 30, 30, 0.8);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .terminal-buttons {
+    display: flex;
+    gap: 8px;
+  }
+
+  .terminal-btn {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .terminal-btn-close {
+    background: #ff5f57;
+  }
+
+  .terminal-btn-minimize {
+    background: #ffbd2e;
+  }
+
+  .terminal-btn-maximize {
+    background: #28c840;
+  }
+
+  .terminal-title {
+    flex: 1;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+  }
+
+  .terminal-spacer {
+    width: 52px;
+  }
+
+  .terminal-body {
+    padding: 20px;
+    min-height: 320px;
+    max-height: 400px;
+    overflow-y: auto;
+    color: #e0e0e0;
+    line-height: 1.6;
+  }
+
+  .terminal-body::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .terminal-body::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .terminal-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+  }
+
+  .terminal-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .terminal-prompt {
+    color: #ff6b35;
+    user-select: none;
+    flex-shrink: 0;
+  }
+
+  .terminal-cmd {
+    color: #fff;
+  }
+
+  .terminal-output {
+    margin-bottom: 16px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .terminal-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .terminal-highlight {
+    color: #ff6b35;
+    font-weight: 500;
+  }
+
+  .terminal-input-line {
+    position: relative;
+  }
+
+  .terminal-input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-family: inherit;
+    font-size: inherit;
+    outline: none;
+    flex: 1;
+    caret-color: transparent;
+  }
+
+  .terminal-input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  .terminal-cursor {
+    position: absolute;
+    width: 8px;
+    height: 18px;
+    background: #ff6b35;
+    animation: blink 1s step-end infinite;
+    pointer-events: none;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .terminal-link {
+    color: #ff6b35;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .terminal-success {
+    color: #28c840;
+  }
+
+  .terminal-error {
+    color: #ff5f57;
+  }
+
+  /* Project card in terminal */
+  .terminal-project {
+    border-left: 2px solid #ff6b35;
+    padding-left: 12px;
+    margin: 8px 0;
+  }
+
+  .terminal-project-title {
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .terminal-project-meta {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+  }
+</style>
+
+<script>
+  const commands: Record<string, () => string> = {
+    help: () => `
+Available commands:
+  <span class="terminal-highlight">about</span>      - Learn about me
+  <span class="terminal-highlight">projects</span>   - View my projects
+  <span class="terminal-highlight">skills</span>     - My technical skills
+  <span class="terminal-highlight">experience</span> - Work experience
+  <span class="terminal-highlight">contact</span>    - How to reach me
+  <span class="terminal-highlight">clear</span>      - Clear terminal
+  <span class="terminal-highlight">github</span>     - Open my GitHub
+  <span class="terminal-highlight">linkedin</span>   - Open my LinkedIn`,
+
+    about: () => `
+<span class="terminal-success">→ AI Product Manager</span>
+
+I'm a product manager specializing in AI products.
+I bridge the gap between cutting-edge technology and user needs.
+
+Philosophy: Great AI products should be invisible —
+seamlessly integrated, quietly solving real problems.
+
+Type <span class="terminal-highlight">skills</span> to see what I work with.`,
+
+    projects: () => `
+<span class="terminal-success">→ Featured Projects</span>
+
+<div class="terminal-project">
+  <div class="terminal-project-title">01. AI Assistant Redesign</div>
+  <div class="terminal-project-meta">Product Lead • 6 months • 40% satisfaction boost</div>
+</div>
+
+<div class="terminal-project">
+  <div class="terminal-project-title">02. LLM Evaluation Platform</div>
+  <div class="terminal-project-meta">Product Lead • 8 months • 10+ models integrated</div>
+</div>
+
+<div class="terminal-project">
+  <div class="terminal-project-title">03. Smart Recommendation System</div>
+  <div class="terminal-project-meta">PM • 4 months • 35% retention increase</div>
+</div>
+
+<a href="/projects" class="terminal-link">View all projects →</a>`,
+
+    skills: () => `
+<span class="terminal-success">→ Technical & Product Skills</span>
+
+Product:   AI Product Design, User Research, Data Analysis
+Technical: LLM, RAG, Prompt Engineering, SQL
+Tools:     Figma, Notion, Amplitude, GitHub
+Methods:   Agile, A/B Testing, User Interviews
+
+Currently learning: AI Agent development, Fine-tuning`,
+
+    experience: () => `
+<span class="terminal-success">→ Work Experience</span>
+
+<span class="terminal-highlight">Senior AI Product Manager</span>
+Tech Company • 2023 - Present
+Leading AI product line strategy and design.
+
+<span class="terminal-highlight">Product Manager</span>
+Internet Company • 2021 - 2023
+B2B product design, 30% user engagement increase.
+
+<span class="terminal-highlight">Product Assistant</span>
+Startup • 2019 - 2021
+Full product lifecycle participation.`,
+
+    contact: () => `
+<span class="terminal-success">→ Let's Connect</span>
+
+Email:    <a href="mailto:hello@example.com" class="terminal-link">hello@example.com</a>
+GitHub:   <a href="https://github.com" target="_blank" class="terminal-link">github.com/yourusername</a>
+LinkedIn: <a href="https://linkedin.com" target="_blank" class="terminal-link">linkedin.com/in/yourusername</a>
+
+Open to opportunities in AI product roles.
+Let's build something impactful together!`,
+
+    github: () => {
+      window.open('https://github.com', '_blank');
+      return `<span class="terminal-success">→ Opening GitHub...</span>`;
+    },
+
+    linkedin: () => {
+      window.open('https://linkedin.com', '_blank');
+      return `<span class="terminal-success">→ Opening LinkedIn...</span>`;
+    },
+
+    clear: () => {
+      const history = document.getElementById('terminal-history');
+      if (history) history.innerHTML = '';
+      return '';
+    }
+  };
+
+  function processCommand(input: string): string {
+    const cmd = input.trim().toLowerCase();
+
+    if (!cmd) return '';
+
+    if (commands[cmd]) {
+      return commands[cmd]();
+    }
+
+    return `<span class="terminal-error">Command not found: ${cmd}</span>
+Type <span class="terminal-highlight">help</span> for available commands.`;
+  }
+
+  function addToHistory(html: string) {
+    const history = document.getElementById('terminal-history');
+    if (!history) return;
+
+    const entry = document.createElement('div');
+    entry.innerHTML = html;
+    history.appendChild(entry);
+
+    // Scroll to bottom
+    const body = document.getElementById('terminal-body');
+    if (body) body.scrollTop = body.scrollHeight;
+  }
+
+  // Initialize
+  document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('terminal-input') as HTMLInputElement;
+    const cursor = document.querySelector('.terminal-cursor') as HTMLElement;
+
+    if (!input) return;
+
+    // Update cursor position based on input
+    input.addEventListener('input', () => {
+      const textWidth = getTextWidth(input.value, '14px JetBrains Mono');
+      if (cursor) {
+        cursor.style.left = `${16 + textWidth}px`; // 16 = prompt + space
+      }
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const value = input.value;
+
+        // Add command to history
+        const cmdHtml = `
+          <div class="terminal-line terminal-output">
+            <span class="terminal-prompt">$</span>
+            <span class="terminal-cmd">${value || ''}</span>
+          </div>
+        `;
+        addToHistory(cmdHtml);
+
+        // Process and add result
+        const result = processCommand(value);
+        if (result) {
+          addToHistory(`<div class="terminal-output">${result}</div>`);
+        }
+
+        // Clear input
+        input.value = '';
+        if (cursor) cursor.style.left = '16px';
+      }
+    });
+
+    // Focus input on click anywhere in terminal
+    document.querySelector('.terminal')?.addEventListener('click', () => {
+      input.focus();
+    });
+  });
+
+  function getTextWidth(text: string, font: string): number {
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    if (!context) return 0;
+    context.font = font;
+    return context.measureText(text).width;
+  }
+</script>

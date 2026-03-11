@@ -1,13 +1,18 @@
 ---
 title: "AI 助手产品重构"
 date: 2025-03
-tags: ["AI Product", "LLM", "用户研究"]
-thumbnail: "/images/project-placeholder.jpg"
+tags: ["AI Product", "LLM", "RAG"]
+thumbnail: "/images/ai-project-1.jpg"
 status: "已上线"
 role: "产品负责人"
 duration: "6个月"
+company: "Tech Company"
 summary: "从 0 到 1 重构 AI 助手产品，提升用户满意度 40%"
 featured: true
+impact: "用户满意度提升 40%"
+problem: "原有的 AI 助手产品存在响应速度慢、准确率低等问题，用户满意度持续下降。如何在保证响应速度的同时提升回答质量，成为核心挑战。"
+solution: "引入 RAG 架构结合知识库提升准确率，重新设计对话交互流程，建立用户反馈分析体系实现数据驱动迭代。"
+result: "用户满意度提升 40%，日活用户增长 25%，响应准确率从 65% 提升到 85%。"
 ---
 
 ## 项目背景

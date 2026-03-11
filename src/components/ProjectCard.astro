@@ -6,57 +6,86 @@ interface Props {
   thumbnail?: string;
   status?: string;
   slug: string;
+  impact?: string;
+  company?: string;
 }
 
-const { title, summary, tags = [], thumbnail, status, slug } = Astro.props;
+const { title, summary, tags = [], thumbnail, status, slug, impact, company } = Astro.props;
 ---
 
 <a
   href={`/projects/${slug}`}
-  class="group block bg-[var(--bg-secondary)] border border-[var(--border)] rounded-xl overflow-hidden hover:border-[var(--accent)] transition-all duration-300"
+  class="group block relative"
 >
-  <!-- Thumbnail -->
+  <!-- Thumbnail with overlay -->
   {thumbnail && (
-    <div class="aspect-video bg-[var(--border)] overflow-hidden">
+    <div class="aspect-[16/10] overflow-hidden mb-6 rounded-lg bg-[var(--bg-secondary)]">
       <img
         src={thumbnail}
         alt={title}
-        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
       />
+      <!-- Hover overlay -->
+      <div class="absolute inset-0 bg-[var(--accent)] opacity-0 group-hover:opacity-10 transition-opacity duration-500 rounded-lg" style="margin-bottom: 1.5rem;"></div>
     </div>
   )}
 
-  <!-- Content -->
-  <div class="p-6">
-    <!-- Status Badge -->
+  <!-- Meta Row: Status + Company -->
+  <div class="flex items-center gap-3 mb-3">
     {status && (
-      <span class="mono text-xs text-[var(--accent)] bg-[var(--accent-soft)] px-2 py-1 rounded mb-3 inline-block">
+      <span class="mono text-xs text-[var(--accent)] tracking-wider uppercase">
         {status}
       </span>
     )}
-
-    <!-- Title -->
-    <h3 class="font-serif text-xl font-semibold mb-2 group-hover:text-[var(--accent)] transition-colors">
-      {title}
-    </h3>
-
-    <!-- Summary -->
-    {summary && (
-      <p class="text-[var(--text-secondary)] text-sm mb-4 line-clamp-2">
-        {summary}
-      </p>
+    {company && (
+      <>
+        <span class="w-1 h-1 rounded-full bg-[var(--text-secondary)] opacity-50"></span>
+        <span class="mono text-xs text-[var(--text-secondary)]">
+          {company}
+        </span>
+      </>
     )}
+  </div>
 
-    <!-- Tags -->
-    {tags.length > 0 && (
-      <div class="flex flex-wrap gap-2">
-        {tags.map((tag) => (
-          <span class="mono text-xs text-[var(--text-secondary)] bg-[var(--bg)] px-2 py-1 rounded border border-[var(--border)]">
-            {tag}
-          </span>
-        ))}
-      </div>
-    )}
+  <!-- Title -->
+  <h3 class="font-serif text-2xl md:text-3xl font-semibold mb-3 group-hover:text-[var(--accent)] transition-colors leading-tight">
+    {title}
+  </h3>
+
+  <!-- Summary -->
+  {summary && (
+    <p class="text-[var(--text-secondary)] text-base mb-5 line-clamp-2 leading-relaxed">
+      {summary}
+    </p>
+  )}
+
+  <!-- Impact highlight -->
+  {impact && (
+    <div class="flex items-center gap-2 mb-5 text-[var(--accent)]">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+      </svg>
+      <span class="mono text-sm font-medium">{impact}</span>
+    </div>
+  )}
+
+  <!-- Tags -->
+  {tags.length > 0 && (
+    <div class="flex flex-wrap gap-3">
+      {tags.slice(0, 3).map((tag) => (
+        <span class="mono text-xs text-[var(--text-secondary)] px-3 py-1 bg-[var(--bg-secondary)] rounded-full group-hover:bg-[var(--accent-soft)] transition-colors">
+          {tag}
+        </span>
+      ))}
+    </div>
+  )}
+
+  <!-- Arrow indicator -->
+  <div class="mt-6 flex items-center gap-2 text-[var(--accent)] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+    <span class="mono text-sm font-medium">查看详情</span>
+    <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+    </svg>
   </div>
 </a>
 

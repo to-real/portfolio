@@ -13,6 +13,13 @@ const projects = defineCollection({
     duration: z.string().optional(),
     summary: z.string().optional(),
     featured: z.boolean().default(false),
+    // New fields
+    company: z.string().optional(),
+    timeline: z.string().optional(),
+    impact: z.string().optional(),
+    problem: z.string().optional(),
+    solution: z.string().optional(),
+    result: z.string().optional(),
   }),
 });
 

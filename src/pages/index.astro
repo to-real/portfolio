@@ -7,11 +7,11 @@ import ProjectCard from '../components/ProjectCard.astro';
 import BlogCard from '../components/BlogCard.astro';
 import { getCollection } from 'astro:content';
 
-// Get featured projects and blog posts
 const allProjects = await getCollection('projects');
 const allPosts = await getCollection('blog');
 
 const featuredProjects = allProjects
+  .filter(p => p.data.featured || allProjects.indexOf(p) < 4)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 4);
 
@@ -20,29 +20,64 @@ const recentPosts = allPosts
   .slice(0, 3);
 ---
 
-<BaseLayout title="AI PM Portfolio">
+<BaseLayout title="AI PM Portfolio" description="AI 产品经理个人作品集 - 专注构建有灵魂的 AI 产品">
   <Navbar />
 
   <main>
-    <!-- Hero Section -->
+    <!-- Hero Section - The Hook -->
     <Hero
-      title="AI Product Manager"
-      subtitle="打造有影响力的 AI 产品"
-      description="专注于 AI 产品设计与用户体验，用产品思维连接技术与用户需求。"
+      title="AI Product"
+      subtitle="Manager"
+      description="用产品思维，连接技术与用户。"
     />
 
-    <!-- Featured Projects -->
-    <section class="py-16 md:py-24">
-      <div class="max-w-6xl mx-auto px-4 md:px-8">
-        <div class="flex items-center justify-between mb-12">
-          <h2 class="font-serif text-3xl md:text-4xl font-semibold">精选项目</h2>
-          <a href="/projects" class="mono text-sm text-[var(--accent)] hover:underline">
-            查看全部 →
+    <!-- Quick Intro Section - Who I Am -->
+    <section class="py-20 md:py-32 bg-[var(--bg-secondary)]">
+      <div class="max-w-3xl mx-auto px-6 md:px-12 lg:px-20 text-center">
+        <p class="text-lg md:text-xl text-[var(--text-secondary)] leading-relaxed">
+          我是专注 <span class="text-[var(--text)] font-medium">AI 产品</span> 的产品经理，
+          致力于将前沿技术转化为用户真正需要的产品。
+          我相信好的产品应该自然融入用户工作流，悄无声息地解决真实问题。
+        </p>
+        <div class="mt-6 flex flex-wrap gap-4 justify-center">
+          <a href="/about" class="mono text-sm text-[var(--accent)] hover:underline">
+            更多关于我 →
+          </a>
+          <a href="/about#contact" class="mono text-sm text-[var(--text-secondary)] hover:text-[var(--accent)]">
+            联系方式
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section - The Proof -->
+    <section class="py-24 md:py-40">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-24">
+          <div>
+            <span class="mono text-sm text-[var(--accent)] tracking-wider uppercase">Selected Work</span>
+            <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-semibold mt-4 tracking-tight">
+              精选项目
+            </h2>
+            <p class="text-[var(--text-secondary)] mt-4 max-w-lg">
+              每个项目都包含真实的业务背景、解决思路和量化成果。
+            </p>
+          </div>
+          <a
+            href="/projects"
+            class="group inline-flex items-center gap-2 text-base font-medium border-b border-current pb-1 hover:text-[var(--accent)] transition-colors"
+          >
+            <span>全部项目</span>
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
           </a>
         </div>
 
+        <!-- Projects Grid -->
         {featuredProjects.length > 0 ? (
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14 md:gap-y-20">
             {featuredProjects.map((project) => (
               <ProjectCard
                 title={project.data.title}
@@ -51,63 +86,123 @@ const recentPosts = allPosts
                 thumbnail={project.data.thumbnail}
                 status={project.data.status}
                 slug={project.id.replace(/\.md$/, '')}
+                impact={project.data.impact}
+                company={project.data.company}
               />
             ))}
           </div>
         ) : (
-          <div class="text-center py-12 text-[var(--text-secondary)]">
-            <p class="mono">项目即将上线...</p>
+          <div class="py-24 text-center">
+            <div class="w-20 h-20 mx-auto mb-8 rounded-2xl bg-[var(--bg-secondary)] flex items-center justify-center">
+              <svg class="w-10 h-10 text-[var(--text-secondary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
+            </div>
+            <p class="mono text-sm text-[var(--accent)]">Coming Soon</p>
+            <p class="mt-4 text-xl text-[var(--text-secondary)]">项目即将上线</p>
           </div>
         )}
       </div>
     </section>
 
-    <!-- Recent Blog Posts -->
-    <section class="py-16 md:py-24 bg-[var(--bg-secondary)]">
-      <div class="max-w-6xl mx-auto px-4 md:px-8">
-        <div class="flex items-center justify-between mb-12">
-          <h2 class="font-serif text-3xl md:text-4xl font-semibold">最新文章</h2>
-          <a href="/blog" class="mono text-sm text-[var(--accent)] hover:underline">
-            查看全部 →
+    <!-- Blog Section - The Thinking -->
+    <section class="py-24 md:py-40 bg-[var(--bg-secondary)]">
+      <div class="max-w-4xl mx-auto px-6 md:px-12 lg:px-20">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
+          <div>
+            <span class="mono text-sm text-[var(--accent)] tracking-wider uppercase">Writing</span>
+            <h2 class="font-serif text-4xl md:text-5xl font-semibold mt-4 tracking-tight">
+              最新思考
+            </h2>
+          </div>
+          <a
+            href="/blog"
+            class="mono text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+          >
+            全部文章 →
           </a>
         </div>
 
+        <!-- Posts List -->
         {recentPosts.length > 0 ? (
-          <div class="divide-y divide-[var(--border)]">
-            {recentPosts.map((post) => (
-              <BlogCard
-                title={post.data.title}
-                date={post.data.date}
-                tags={post.data.tags}
-                readingTime={post.data.readingTime}
-                description={post.data.description}
-                slug={post.id.replace(/\.md$/, '')}
-              />
+          <div class="space-y-0">
+            {recentPosts.map((post, index) => (
+              <div class="border-t border-[var(--border)]">
+                <BlogCard
+                  title={post.data.title}
+                  date={post.data.date}
+                  tags={post.data.tags}
+                  readingTime={post.data.readingTime}
+                  description={post.data.description}
+                  slug={post.id.replace(/\.md$/, '')}
+                />
+              </div>
             ))}
           </div>
         ) : (
-          <div class="text-center py-12 text-[var(--text-secondary)]">
-            <p class="mono">文章即将发布...</p>
+          <div class="py-16 text-center">
+            <p class="mono text-sm text-[var(--accent)]">Coming Soon</p>
+            <p class="mt-4 text-xl text-[var(--text-secondary)]">文章即将发布</p>
           </div>
         )}
       </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="py-16 md:py-24">
-      <div class="max-w-4xl mx-auto px-4 md:px-8 text-center">
-        <h2 class="font-serif text-3xl md:text-4xl font-semibold mb-6">
-          让我们一起交流
+    <!-- CTA Section - The Call (Strong Hireability) -->
+    <section class="relative py-32 md:py-48 bg-[var(--text)] text-[var(--bg)] overflow-hidden">
+      <!-- Background pattern -->
+      <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+      <!-- Decorative glow -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--accent)] rounded-full blur-[200px] opacity-10"></div>
+
+      <div class="relative max-w-4xl mx-auto px-6 md:px-12 lg:px-20 text-center">
+        <span class="mono text-sm text-[var(--accent)] tracking-wider uppercase">Open to Opportunities</span>
+        <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight mt-6 mb-8">
+          让我们一起<br/>
+          <span class="text-[var(--accent)]">创造价值</span>
         </h2>
-        <p class="text-[var(--text-secondary)] text-lg mb-8">
-          如果你对 AI 产品感兴趣，或者想聊聊合作机会，欢迎联系我。
+        <p class="text-lg md:text-xl max-w-lg mx-auto mb-12" style="color: rgba(250,250,250,0.6);">
+          我正在寻找 AI 产品相关机会。如果你在打造有意思的 AI 产品，我很乐意聊聊。
         </p>
-        <a
-          href="/about"
-          class="inline-flex items-center justify-center px-8 py-3 bg-[var(--accent)] text-white font-medium rounded-lg hover:opacity-90 transition-opacity"
-        >
-          联系我
-        </a>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="/about"
+            class="inline-flex items-center justify-center gap-3 px-8 py-4 bg-[var(--accent)] text-white font-medium text-lg rounded-full hover:scale-105 transition-transform"
+          >
+            <span>联系我</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a
+            href="mailto:hello@example.com"
+            class="inline-flex items-center justify-center gap-3 px-8 py-4 border border-[rgba(250,250,250,0.3)] font-medium text-lg rounded-full hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>Send Email</span>
+          </a>
+        </div>
+
+        <!-- Social Links -->
+        <div class="flex flex-wrap gap-6 justify-center mt-12 mono text-sm">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-[rgba(250,250,250,0.4)] hover:text-[var(--accent)] transition-colors">
+            GitHub
+          </a>
+          <span class="text-[rgba(250,250,250,0.2)]">·</span>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-[rgba(250,250,250,0.4)] hover:text-[var(--accent)] transition-colors">
+            LinkedIn
+          </a>
+          <span class="text-[rgba(250,250,250,0.2)]">·</span>
+          <a href="/projects" class="text-[rgba(250,250,250,0.4)] hover:text-[var(--accent)] transition-colors">
+            Projects
+          </a>
+        </div>
       </div>
     </section>
   </main>

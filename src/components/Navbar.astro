@@ -1,49 +1,58 @@
 ---
 const navLinks = [
-  { href: '/', label: '首页' },
-  { href: '/projects', label: '项目' },
-  { href: '/blog', label: '博客' },
-  { href: '/about', label: '关于' },
+  { href: '/', label: 'Home' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/about', label: 'About' },
 ];
 
 const currentPath = Astro.url.pathname;
 ---
 
-<nav class="fixed top-0 left-0 right-0 z-50 bg-[var(--bg)]/80 backdrop-blur-md border-b border-[var(--border)]">
-  <div class="max-w-6xl mx-auto px-4 md:px-8">
-    <div class="flex items-center justify-between h-16">
-      <!-- Logo -->
-      <a href="/" class="font-serif text-xl font-semibold hover:text-[var(--accent)] transition-colors">
-        Portfolio
+<nav class="navbar">
+  <div class="navbar-inner">
+    <div class="navbar-content">
+      <!-- Logo with accent -->
+      <a href="/" class="logo">
+        <span class="logo-text">ZY</span>
+        <span class="logo-dot"></span>
       </a>
 
       <!-- Desktop Nav -->
-      <div class="hidden md:flex items-center gap-8">
+      <div class="nav-links">
         {navLinks.map((link) => (
           <a
             href={link.href}
             class:list={[
-              'mono text-sm transition-colors',
-              currentPath === link.href
-                ? 'text-[var(--accent)]'
-                : 'text-[var(--text-secondary)] hover:text-[var(--text)]'
+              'nav-link',
+              currentPath === link.href && 'nav-link-active'
             ]}
           >
-            {link.label}
+            <span class="nav-link-text">{link.label}</span>
+            <span class="nav-link-underline"></span>
           </a>
         ))}
+      </div>
 
-        <!-- Dark Mode Toggle -->
+      <!-- Right side: CTA + Theme toggle -->
+      <div class="nav-actions">
+        <a href="/about" class="nav-cta">
+          <span>Contact</span>
+          <svg class="nav-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+
         <button
           id="theme-toggle"
-          class="p-2 rounded-lg hover:bg-[var(--bg-secondary)] transition-colors"
+          class="theme-toggle"
           aria-label="Toggle dark mode"
         >
-          <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
-          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
         </button>
       </div>
@@ -51,33 +60,342 @@ const currentPath = Astro.url.pathname;
       <!-- Mobile Menu Button -->
       <button
         id="mobile-menu-btn"
-        class="md:hidden p-2"
+        class="mobile-menu-btn"
         aria-label="Toggle menu"
       >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
       </button>
     </div>
 
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden pb-4">
-      {navLinks.map((link) => (
-        <a
-          href={link.href}
-          class:list={[
-            'block py-2 mono text-sm',
-            currentPath === link.href
-              ? 'text-[var(--accent)]'
-              : 'text-[var(--text-secondary)]'
-          ]}
-        >
-          {link.label}
-        </a>
-      ))}
+    <div id="mobile-menu" class="mobile-menu">
+      <div class="mobile-menu-inner">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'mobile-nav-link',
+              currentPath === link.href && 'mobile-nav-link-active'
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+        <a href="/about" class="mobile-cta">Contact Me</a>
+      </div>
     </div>
   </div>
+
+  <!-- Bottom border line -->
+  <div class="navbar-border"></div>
 </nav>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: linear-gradient(to bottom, var(--bg), rgba(250, 250, 250, 0.8));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .dark .navbar {
+    background: linear-gradient(to bottom, var(--bg), rgba(10, 10, 10, 0.8));
+  }
+
+  .navbar-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .navbar-inner {
+      padding: 0 3rem;
+    }
+  }
+
+  .navbar-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 5rem;
+  }
+
+  @media (min-width: 768px) {
+    .navbar-content {
+      height: 6rem;
+    }
+  }
+
+  /* Logo */
+  .logo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+  }
+
+  .logo:hover {
+    transform: scale(1.05);
+  }
+
+  .logo-text {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .logo-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.8; }
+  }
+
+  /* Nav links */
+  .nav-links {
+    display: none;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .nav-links {
+      display: flex;
+    }
+  }
+
+  .nav-link {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+  }
+
+  .nav-link:hover,
+  .nav-link-active {
+    color: var(--text);
+  }
+
+  .nav-link-underline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav-link:hover .nav-link-underline,
+  .nav-link-active .nav-link-underline {
+    width: 100%;
+  }
+
+  /* Nav actions */
+  .nav-actions {
+    display: none;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .nav-actions {
+      display: flex;
+    }
+  }
+
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 9999px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav-cta:hover {
+    background: var(--accent);
+    transform: scale(1.05);
+  }
+
+  .nav-cta-arrow {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 0.3s ease;
+  }
+
+  .nav-cta:hover .nav-cta-arrow {
+    transform: translateX(4px);
+  }
+
+  /* Theme toggle */
+  .theme-toggle {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--accent);
+    background: var(--bg-secondary);
+  }
+
+  .theme-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+  }
+
+  .theme-toggle:hover .theme-icon {
+    color: var(--accent);
+  }
+
+  .theme-icon-dark {
+    display: none;
+  }
+
+  .dark .theme-icon-light {
+    display: none;
+  }
+
+  .dark .theme-icon-dark {
+    display: block;
+  }
+
+  /* Mobile menu button */
+  .mobile-menu-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  @media (min-width: 768px) {
+    .mobile-menu-btn {
+      display: none;
+    }
+  }
+
+  .hamburger-line {
+    width: 24px;
+    height: 2px;
+    background: var(--text);
+    border-radius: 1px;
+    transition: all 0.3s ease;
+  }
+
+  .mobile-menu-btn:hover .hamburger-line:first-child {
+    transform: translateX(4px);
+  }
+
+  .mobile-menu-btn:hover .hamburger-line:last-child {
+    transform: translateX(-4px);
+  }
+
+  /* Mobile menu */
+  .mobile-menu {
+    display: none;
+    padding-bottom: 1.5rem;
+  }
+
+  .mobile-menu.active {
+    display: block;
+  }
+
+  .mobile-menu-inner {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .mobile-nav-link {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.3s ease;
+  }
+
+  .mobile-nav-link:hover,
+  .mobile-nav-link-active {
+    color: var(--accent);
+  }
+
+  .mobile-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--accent);
+    color: white;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 9999px;
+    text-decoration: none;
+  }
+
+  /* Bottom border */
+  .navbar-border {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--border) 20%,
+      var(--border) 80%,
+      transparent
+    );
+  }
+</style>
 
 <script>
   // Dark mode toggle
@@ -99,6 +417,6 @@ const currentPath = Astro.url.pathname;
   const mobileMenu = document.getElementById('mobile-menu');
 
   mobileMenuBtn?.addEventListener('click', () => {
-    mobileMenu?.classList.toggle('hidden');
+    mobileMenu?.classList.toggle('active');
   });
 </script>
