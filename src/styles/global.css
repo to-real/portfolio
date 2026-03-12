@@ -67,9 +67,14 @@ code, .mono {
   font-family: var(--font-mono-alt);
 }
 
-/* Smooth scrolling */
+/* Smooth scrolling with offset for fixed navbar */
 html {
   scroll-behavior: smooth;
+}
+
+/* Fix anchor links being covered by fixed navbar */
+[id] {
+  scroll-margin-top: 80px;
 }
 
 /* Selection */
