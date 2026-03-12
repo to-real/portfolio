@@ -23,6 +23,7 @@ const { title, summary, tags = [], thumbnail, status, slug, impact, company } = 
       <img
         src={thumbnail}
         alt={title}
+        loading="lazy"
         class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
       />
       <!-- Hover overlay -->
