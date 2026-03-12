@@ -1,0 +1,8 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://portfolio-kappa-sand-11.vercel.app/sitemap.xml
+
+# Disallow admin or private paths (none for this portfolio)
